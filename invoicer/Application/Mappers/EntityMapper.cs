@@ -10,6 +10,7 @@ namespace Application.Mappers
 			return new Entity
 			{
 				Ico = entityDto.Ico,
+				Dic = entityDto.Dic,
 				Name = entityDto.Name,
 				Email = entityDto.Email,
 				PhoneNumber = entityDto.PhoneNumber,
@@ -27,6 +28,7 @@ namespace Application.Mappers
 			{
 				Id = entity.Id,
 				Ico = entity.Ico,
+				Dic = entity.Dic,
 				Name = entity.Name,
 				Email = entity.Email,
 				PhoneNumber = entity.PhoneNumber,
