@@ -157,4 +157,7 @@
   <data name="VatDateLabel" xml:space="preserve">
     <value>Datum zdanitelného plnění:</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>DIČ:</value>
+  </data>
 </root>

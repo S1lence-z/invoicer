@@ -56,6 +56,7 @@ namespace Frontend
 			// Register api services
 			builder.Services.AddScoped<IAresApiService, AresApiService>();
 			builder.Services.AddScoped<IEntityService, EntityService>();
+			builder.Services.AddScoped<IEntityFieldSettingsService, EntityFieldSettingsService>();
 			builder.Services.AddScoped<IAddressService, AddressService>();
 			builder.Services.AddScoped<IBankAccountService, BankAccountService>();
 			builder.Services.AddScoped<IInvoiceService, InvoiceService>();

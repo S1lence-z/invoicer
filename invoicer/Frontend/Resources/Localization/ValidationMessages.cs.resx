@@ -240,4 +240,10 @@
   <data name="ResetFrequencyInvalid" xml:space="preserve">
     <value>Neplatná frekvence resetování</value>
   </data>
+  <data name="DicRequired" xml:space="preserve">
+    <value>Zadejte DIČ</value>
+  </data>
+  <data name="DicFormat" xml:space="preserve">
+    <value>DIČ začíná dvoupísmenným kódem země, např. CZ12345678</value>
+  </data>
 </root>

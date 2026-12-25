@@ -148,4 +148,7 @@
   <data name="ClientCaption" xml:space="preserve">
     <value>Zákazník</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>DIČ</value>
+  </data>
 </root>

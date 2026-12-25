@@ -35,6 +35,8 @@ namespace Frontend.Localization
 		public static string VatRateRange => Get();
 		public static string IcoRequired => Get();
 		public static string IcoFormat => Get();
+		public static string DicRequired => Get();
+		public static string DicFormat => Get();
 		public static string NameRequired => Get();
 		public static string EmailRequired => Get();
 		public static string EmailFormat => Get();
