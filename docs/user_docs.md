@@ -40,6 +40,7 @@ The "Entities" section allows you to manage the businesses or individuals you in
 5.  **Fill in the details:**
     *   Name
     *   ICO (IÈO - Identification Number)
+    *   VAT ID (e.g. CZ12345678)
     *   Email Address
     *   Phone Number
     *   Street And Number
@@ -50,6 +51,8 @@ The "Entities" section allows you to manage the businesses or individuals you in
     *   Bank Code
     *   Bank Name
     *   IBAN
+
+    Fields marked **(optional)** can be left empty. If you fill in any part of the bank account, the account number, bank code and bank name are all required. See [Choosing Required Fields](#choosing-required-fields).
 6.  Once all required information is entered, click the **Submit** or **Save** button (likely at the bottom of the pop-up, though not fully visible in the screenshot).
 
 ![entity_form](../assets/entity_form.png))
@@ -67,6 +70,12 @@ The "Entities" section allows you to manage the businesses or individuals you in
 2.  Find the entity you wish to delete in the list.
 3.  Click the **Delete** button associated with that entity.
 4.  You will likely be asked to confirm the deletion. Confirm to permanently remove the entity. **Caution:** Deleting an entity might affect associated invoices.
+
+### Choosing Required Fields
+1.  Click **Settings** in the left navigation menu.
+2.  Switch the email address, phone number, bank account and VAT ID on (required) or off (optional), separately for clients and for your own entities. Changes are saved right away.
+
+Name, ICO and address are always required.
 
 ## 4. Managing Invoices
 

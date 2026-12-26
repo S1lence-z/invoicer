@@ -1,0 +1,95 @@
+@page "/settings"
+@using Application.DTOs
+@using Application.ServiceInterfaces
+@using Frontend.Components
+@using Frontend.Services
+@using Microsoft.Extensions.Localization
+@inject IEntityFieldSettingsService settingsService
+@inject ErrorService errorService
+@inject IStringLocalizer<Settings> L
+
+<div class="iv-page">
+    <div class="iv-page-head">
+        <div class="iv-page-title">
+            <h1>@L["PageTitle"]</h1>
+            <span class="iv-page-sub">@L["PageSubtitle"]</span>
+        </div>
+    </div>
+
+    @if (isLoadingData)
+    {
+        <Spinner />
+    }
+    else if (allSettings.Count == 0)
+    {
+        <p class="iv-empty">@L["LoadFailed"]</p>
+    }
+    else
+    {
+        <div class="iv-form">
+            <span class="iv-field-hint">@L["Hint"]</span>
+            @foreach (EntityFieldSettingsDto settings in allSettings)
+            {
+                <div class="iv-card" @key="settings.Id">
+                    <span class="iv-label">@(settings.IsClient ? L["ClientsSection"] : L["OwnEntitiesSection"])</span>
+                    @RequiredSwitch(L["Email"], settings.EmailRequired, value => settings with { EmailRequired = value })
+                    @RequiredSwitch(L["Phone"], settings.PhoneRequired, value => settings with { PhoneRequired = value })
+                    @RequiredSwitch(L["BankAccount"], settings.BankAccountRequired, value => settings with { BankAccountRequired = value })
+                    @RequiredSwitch(L["Dic"], settings.DicRequired, value => settings with { DicRequired = value })
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private IList<EntityFieldSettingsDto> allSettings = [];
+    private bool isLoadingData = true;
+    private bool isSaving = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            allSettings = await settingsService.GetAllAsync();
+        }
+        catch (Exception e)
+        {
+            errorService.ShowError(e.Message);
+        }
+        finally
+        {
+            isLoadingData = false;
+        }
+    }
+
+    private RenderFragment RequiredSwitch(string label, bool isRequired, Func<bool, EntityFieldSettingsDto> change) =>
+        @<label class="iv-switch">
+            <input type="checkbox" checked="@isRequired" disabled="@isSaving" @onchange="e => Save(change((bool)e.Value!))" />
+            <span class="iv-switch-track"><span class="iv-switch-knob"></span></span>
+            <span class="iv-switch-label">@label</span>
+            <span class="iv-field-hint">@(isRequired ? L["Required"] : L["Optional"])</span>
+        </label>;
+
+    private async Task Save(EntityFieldSettingsDto updatedSettings)
+    {
+        // Applied before the request so that a failed save visibly flips the switch back
+        int index = allSettings.ToList().FindIndex(settings => settings.Id == updatedSettings.Id);
+        EntityFieldSettingsDto previousSettings = allSettings[index];
+        allSettings[index] = updatedSettings;
+        isSaving = true;
+        try
+        {
+            allSettings[index] = await settingsService.UpdateAsync(updatedSettings.Id, updatedSettings);
+        }
+        catch (Exception e)
+        {
+            allSettings[index] = previousSettings;
+            errorService.ShowError(e.Message);
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

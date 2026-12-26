@@ -225,4 +225,13 @@
   <data name="RegistrationTextHint" xml:space="preserve">
     <value>Tiskne se pod položkami faktury.</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>DIČ</value>
+  </data>
+  <data name="DicPlaceholder" xml:space="preserve">
+    <value>Zadejte DIČ</value>
+  </data>
+  <data name="OptionalMark" xml:space="preserve">
+    <value>(nepovinné)</value>
+  </data>
 </root>

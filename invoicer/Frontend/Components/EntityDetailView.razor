@@ -1,4 +1,5 @@
 ﻿@using Application.DTOs
+@using Application.Extensions
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<EntityDetailView> L
 
@@ -11,21 +12,37 @@
     <div class="iv-detail-section">
         <span class="iv-label">@L["ContactSectionTitle"]</span>
         <div class="iv-detail-row"><span>@L["IcoLabel"]</span><span class="iv-num">@SelectedEntity.Ico</span></div>
-        <div class="iv-detail-row"><span>@L["EmailLabel"]</span><span>@SelectedEntity.Email</span></div>
-        <div class="iv-detail-row"><span>@L["PhoneLabel"]</span><span class="iv-num">@SelectedEntity.PhoneNumber</span></div>
+        @if (!string.IsNullOrWhiteSpace(SelectedEntity.Dic))
+        {
+            <div class="iv-detail-row"><span>@L["DicLabel"]</span><span class="iv-num">@SelectedEntity.Dic</span></div>
+        }
+        @if (!string.IsNullOrWhiteSpace(SelectedEntity.Email))
+        {
+            <div class="iv-detail-row"><span>@L["EmailLabel"]</span><span>@SelectedEntity.Email</span></div>
+        }
+        @if (!string.IsNullOrWhiteSpace(SelectedEntity.PhoneNumber))
+        {
+            <div class="iv-detail-row"><span>@L["PhoneLabel"]</span><span class="iv-num">@SelectedEntity.PhoneNumber</span></div>
+        }
     </div>
 
     <div class="iv-doc-rule"></div>
 
-    <div class="iv-detail-section">
-        <span class="iv-label">@L["BankAccountSectionTitle"]</span>
-        <div class="iv-detail-row"><span>@L["BankNameLabel"]</span><span>@SelectedEntity.BankAccount?.BankName</span></div>
-        <div class="iv-detail-row"><span>@L["AccountNumberLabel"]</span><span class="iv-num">@SelectedEntity.BankAccount?.AccountNumber</span></div>
-        <div class="iv-detail-row"><span>@L["BankCodeLabel"]</span><span class="iv-num">@SelectedEntity.BankAccount?.BankCode</span></div>
-        <div class="iv-detail-row"><span>@L["IBANLabel"]</span><span class="iv-num">@SelectedEntity.BankAccount?.IBAN</span></div>
-    </div>
+    @if (SelectedEntity.BankAccount is { } bankAccount && !bankAccount.IsEmpty())
+    {
+        <div class="iv-detail-section">
+            <span class="iv-label">@L["BankAccountSectionTitle"]</span>
+            <div class="iv-detail-row"><span>@L["BankNameLabel"]</span><span>@bankAccount.BankName</span></div>
+            <div class="iv-detail-row"><span>@L["AccountNumberLabel"]</span><span class="iv-num">@bankAccount.AccountNumber</span></div>
+            <div class="iv-detail-row"><span>@L["BankCodeLabel"]</span><span class="iv-num">@bankAccount.BankCode</span></div>
+            @if (!string.IsNullOrWhiteSpace(bankAccount.IBAN))
+            {
+                <div class="iv-detail-row"><span>@L["IBANLabel"]</span><span class="iv-num">@bankAccount.IBAN</span></div>
+            }
+        </div>
 
-    <div class="iv-doc-rule"></div>
+        <div class="iv-doc-rule"></div>
+    }
 
     <div class="iv-detail-section">
         <span class="iv-label">@L["AddressSectionTitle"]</span>
