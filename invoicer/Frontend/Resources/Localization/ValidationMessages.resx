@@ -240,4 +240,10 @@
   <data name="ResetFrequencyInvalid" xml:space="preserve">
     <value>Invalid reset frequency</value>
   </data>
+  <data name="DicRequired" xml:space="preserve">
+    <value>VAT ID is required</value>
+  </data>
+  <data name="DicFormat" xml:space="preserve">
+    <value>VAT ID starts with a two-letter country code, e.g. CZ12345678</value>
+  </data>
 </root>

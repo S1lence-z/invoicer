@@ -157,4 +157,7 @@
   <data name="VatDateLabel" xml:space="preserve">
     <value>Date of Taxable Supply:</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>VAT ID:</value>
+  </data>
 </root>

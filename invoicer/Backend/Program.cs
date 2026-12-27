@@ -56,6 +56,7 @@ namespace Backend
 			builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
 			builder.Services.AddScoped<IInvoiceItemRepository, InvoiceItemRepository>();
 			builder.Services.AddScoped<IEntityInvoiceNumberingStateRepository, EntityInvoiceNumberingStateRepository>();
+			builder.Services.AddScoped<IEntityFieldSettingsRepository, EntityFieldSettingsRepository>();
 
 			// Add services
 			builder.Services.AddScoped<IAddressService, AddressService>();
@@ -64,6 +65,7 @@ namespace Backend
 			builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 			builder.Services.AddScoped<INumberingSchemeService, NumberingSchemeService>();
 			builder.Services.AddScoped<IEntityInvoiceNumberingStateService, EntityInvoiceNumberingStateService>();
+			builder.Services.AddScoped<IEntityFieldSettingsService, EntityFieldSettingsService>();
 
 			// Add external services
 			builder.Services.AddScoped<IAresApiService, AresApiService>();

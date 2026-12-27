@@ -135,4 +135,7 @@
   <data name="ToggleMenu" xml:space="preserve">
     <value>Zobrazit menu</value>
   </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
 </root>

@@ -227,4 +227,13 @@
   <data name="RegistrationTextHint" xml:space="preserve">
     <value>Printed under the invoice items.</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>VAT ID</value>
+  </data>
+  <data name="DicPlaceholder" xml:space="preserve">
+    <value>Enter VAT ID</value>
+  </data>
+  <data name="OptionalMark" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
 </root>

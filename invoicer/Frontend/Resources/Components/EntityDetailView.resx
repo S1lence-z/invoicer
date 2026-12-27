@@ -148,4 +148,7 @@
   <data name="ClientCaption" xml:space="preserve">
     <value>Client</value>
   </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>VAT ID</value>
+  </data>
 </root>

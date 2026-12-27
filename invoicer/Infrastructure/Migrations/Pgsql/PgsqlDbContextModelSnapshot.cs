@@ -98,6 +98,12 @@ namespace Infrastructure.Migrations.Pgsql
                     b.Property<int>("CurrentNumberingSchemeId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Dic")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -138,6 +144,57 @@ namespace Infrastructure.Migrations.Pgsql
                     b.HasIndex("CurrentNumberingSchemeId");
 
                     b.ToTable("Entity");
+                });
+
+            modelBuilder.Entity("Domain.Models.EntityFieldSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("BankAccountRequired")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("DicRequired")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EmailRequired")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsClient")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("PhoneRequired")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsClient")
+                        .IsUnique();
+
+                    b.ToTable("EntityFieldSettings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BankAccountRequired = false,
+                            DicRequired = false,
+                            EmailRequired = false,
+                            IsClient = true,
+                            PhoneRequired = false
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BankAccountRequired = true,
+                            DicRequired = false,
+                            EmailRequired = true,
+                            IsClient = false,
+                            PhoneRequired = true
+                        });
                 });
 
             modelBuilder.Entity("Domain.Models.EntityInvoiceNumberingSchemeState", b =>

@@ -23,5 +23,10 @@
 		"Label": "Invoice Numbering",
 		"UrlPath": "invoicenumbering",
 		"IconClass": "numbering"
+	},
+	{
+		"Label": "Settings",
+		"UrlPath": "settings",
+		"IconClass": "settings"
 	}
 ]

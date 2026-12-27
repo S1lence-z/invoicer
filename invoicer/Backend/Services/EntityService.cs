@@ -43,6 +43,7 @@ namespace Backend.Services
 
 			existingEntity.Name = newEntityData.Name;
 			existingEntity.Ico = newEntityData.Ico;
+			existingEntity.Dic = newEntityData.Dic;
 			existingEntity.Email = newEntityData.Email;
 			existingEntity.PhoneNumber = newEntityData.PhoneNumber;
 			existingEntity.RegistrationText = newEntityData.RegistrationText;
