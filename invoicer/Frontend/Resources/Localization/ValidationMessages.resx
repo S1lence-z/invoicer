@@ -118,10 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="SellerRequired" xml:space="preserve">
-    <value>Seller is required</value>
+    <value>Supplier is required</value>
   </data>
   <data name="BuyerRequired" xml:space="preserve">
-    <value>Buyer is required</value>
+    <value>Customer is required</value>
   </data>
   <data name="InvoiceNumberRequired" xml:space="preserve">
     <value>Invoice number is required</value>
@@ -196,7 +196,7 @@
     <value>Invalid phone number format</value>
   </data>
   <data name="IsClientRequired" xml:space="preserve">
-    <value>Specify whether this is your client</value>
+    <value>Specify whether this is your customer</value>
   </data>
   <data name="AccountNumberRequired" xml:space="preserve">
     <value>Account number is required</value>

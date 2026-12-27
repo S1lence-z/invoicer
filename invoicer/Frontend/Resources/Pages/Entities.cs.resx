@@ -118,33 +118,33 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="PageTitle" xml:space="preserve">
-    <value>Subjekty</value>
+    <value>Kontakty</value>
   </data>
   <data name="AddNewEntityButton" xml:space="preserve">
-    <value>Přidat subjekt</value>
+    <value>Přidat kontakt</value>
   </data>
   <data name="LoadingMessage" xml:space="preserve">
     <value>Načítám...</value>
   </data>
   <data name="NoEntitiesFoundMessage" xml:space="preserve">
-    <value>Žádné subjekty nebyly nalezeny</value>
+    <value>Žádné kontakty nebyly nalezeny</value>
   </data>
   <data name="SelectEntityPrompt" xml:space="preserve">
-    <value>Vyberte subjekt...</value>
+    <value>Vyberte kontakt...</value>
   </data>
   <data name="AddModalTitle" xml:space="preserve">
-    <value>Nový subjekt</value>
+    <value>Nový kontakt</value>
   </data>
   <data name="EditModalTitle" xml:space="preserve">
-    <value>Upravit subjekt</value>
+    <value>Upravit kontakt</value>
   </data>
   <data name="FilterAllButton" xml:space="preserve">
     <value>Vše</value>
   </data>
   <data name="FilterMyCompaniesButton" xml:space="preserve">
-    <value>Moje subjekty</value>
+    <value>Moje firmy</value>
   </data>
   <data name="FilterClientsButton" xml:space="preserve">
-    <value>Zákazníci</value>
+    <value>Odběratelé</value>
   </data>
 </root>

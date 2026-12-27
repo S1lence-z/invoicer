@@ -143,10 +143,10 @@
     <value>Contact</value>
   </data>
   <data name="MineCaption" xml:space="preserve">
-    <value>Your entity</value>
+    <value>My business</value>
   </data>
   <data name="ClientCaption" xml:space="preserve">
-    <value>Client</value>
+    <value>Customer</value>
   </data>
   <data name="DicLabel" xml:space="preserve">
     <value>VAT ID</value>

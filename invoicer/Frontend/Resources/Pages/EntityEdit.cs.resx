@@ -118,18 +118,18 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AddNewEntityTitle" xml:space="preserve">
-    <value>Přidat subjekt</value>
+    <value>Přidat kontakt</value>
   </data>
   <data name="BackButton" xml:space="preserve">
     <value>Zpět</value>
   </data>
   <data name="EditEntityTitle" xml:space="preserve">
-    <value>Upravit Subjekt</value>
+    <value>Upravit kontakt</value>
   </data>
   <data name="LoadEntityFailedError" xml:space="preserve">
-    <value>Tento subjekt neexistuje</value>
+    <value>Tento kontakt neexistuje</value>
   </data>
   <data name="EntitiesCrumb" xml:space="preserve">
-    <value>Subjekty</value>
+    <value>Kontakty</value>
   </data>
 </root>

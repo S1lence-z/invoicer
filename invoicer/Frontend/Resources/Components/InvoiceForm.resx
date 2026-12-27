@@ -119,16 +119,16 @@
     <value>Date of Taxable Supply</value>
   </data>
   <data name="SellerLabel" xml:space="preserve">
-    <value>Seller</value>
+    <value>Supplier</value>
   </data>
   <data name="SellerSelectOption" xml:space="preserve">
-    <value>Select a seller</value>
+    <value>Select a supplier</value>
   </data>
   <data name="BuyerLabel" xml:space="preserve">
-    <value>Buyer</value>
+    <value>Customer</value>
   </data>
   <data name="BuyerSelectOption" xml:space="preserve">
-    <value>Select a buyer</value>
+    <value>Select a customer</value>
   </data>
   <data name="CurrencyLabel" xml:space="preserve">
     <value>Currency</value>
@@ -218,7 +218,7 @@
     <value>Other</value>
   </data>
   <data name="AddEntityButtonTitle" xml:space="preserve">
-    <value>Add a new entity</value>
+    <value>Add customer</value>
   </data>
   <data name="TotalNetLabel" xml:space="preserve">
     <value>Net amount</value>

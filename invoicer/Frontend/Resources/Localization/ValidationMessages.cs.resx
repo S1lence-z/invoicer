@@ -118,10 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="SellerRequired" xml:space="preserve">
-    <value>Vyberte prodávajícího</value>
+    <value>Vyberte dodavatele</value>
   </data>
   <data name="BuyerRequired" xml:space="preserve">
-    <value>Vyberte kupujícího</value>
+    <value>Vyberte odběratele</value>
   </data>
   <data name="InvoiceNumberRequired" xml:space="preserve">
     <value>Zadejte číslo faktury</value>
@@ -196,7 +196,7 @@
     <value>Neplatný formát telefonního čísla</value>
   </data>
   <data name="IsClientRequired" xml:space="preserve">
-    <value>Uveďte, zda jde o vašeho klienta</value>
+    <value>Uveďte, zda jde o vašeho odběratele</value>
   </data>
   <data name="AccountNumberRequired" xml:space="preserve">
     <value>Zadejte číslo účtu</value>

@@ -116,10 +116,10 @@
     <value>Delivery Method:</value>
   </data>
   <data name="SellerSectionTitle" xml:space="preserve">
-    <value>Seller</value>
+    <value>Supplier</value>
   </data>
   <data name="BuyerSectionTitle" xml:space="preserve">
-    <value>Buyer</value>
+    <value>Customer</value>
   </data>
   <data name="TableHeaderDescription" xml:space="preserve">
     <value>Description</value>

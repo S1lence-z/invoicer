@@ -110,10 +110,10 @@
     <value>Invoice Number</value>
   </data>
   <data name="SearchOptionBuyer" xml:space="preserve">
-    <value>Buyer</value>
+    <value>Customer</value>
   </data>
   <data name="SearchOptionSeller" xml:space="preserve">
-    <value>Seller</value>
+    <value>Supplier</value>
   </data>
   <data name="ListHeaderInvoiceNumber" xml:space="preserve">
     <value>Invoice Number</value>
@@ -158,7 +158,7 @@
     <value>All</value>
   </data>
   <data name="ListHeaderParties" xml:space="preserve">
-    <value>Buyer and supplier</value>
+    <value>Customer and supplier</value>
   </data>
   <data name="SummaryShownLabel" xml:space="preserve">
     <value>Shown</value>

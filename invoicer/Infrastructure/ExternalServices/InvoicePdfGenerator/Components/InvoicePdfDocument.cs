@@ -106,14 +106,14 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 					row.RelativeItem().Column(innerCol =>
 					{
 						innerCol.Spacing(5);
-						innerCol.Item().Text(GetLocalizedText("Seller", "Prodávající", languageTag)).FontSize(14);
+						innerCol.Item().Text(GetLocalizedText("Supplier", "Dodavatel", languageTag)).FontSize(14);
 						innerCol.Item().Component(new EntityComponent(invoiceModel.Seller!, languageTag));
 					});
 
 					row.RelativeItem().Column(innerCol =>
 					{
 						innerCol.Spacing(5);
-						innerCol.Item().Text(GetLocalizedText("Buyer", "Kupující", languageTag)).FontSize(14);
+						innerCol.Item().Text(GetLocalizedText("Customer", "Odběratel", languageTag)).FontSize(14);
 						innerCol.Item().Component(new EntityComponent(invoiceModel.Buyer!, languageTag));
 					});
 				});
