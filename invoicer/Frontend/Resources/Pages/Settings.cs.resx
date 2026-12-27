@@ -121,16 +121,16 @@
     <value>Nastavení</value>
   </data>
   <data name="PageSubtitle" xml:space="preserve">
-    <value>Povinná pole subjektů</value>
+    <value>Povinná pole kontaktů</value>
   </data>
   <data name="Hint" xml:space="preserve">
-    <value>Zapnuté pole se musí ve formuláři subjektu vyplnit. Název, IČO a adresa jsou povinné vždy. Změny se ukládají hned.</value>
+    <value>Zapnuté pole se musí ve formuláři kontaktu vyplnit. Název, IČO a adresa jsou povinné vždy. Změny se ukládají hned.</value>
   </data>
   <data name="ClientsSection" xml:space="preserve">
-    <value>Zákazníci</value>
+    <value>Odběratelé</value>
   </data>
   <data name="OwnEntitiesSection" xml:space="preserve">
-    <value>Vaše subjekty</value>
+    <value>Moje firmy</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>E-mailová adresa</value>

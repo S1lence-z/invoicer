@@ -121,16 +121,16 @@
     <value>Settings</value>
   </data>
   <data name="PageSubtitle" xml:space="preserve">
-    <value>Required entity fields</value>
+    <value>Required contact fields</value>
   </data>
   <data name="Hint" xml:space="preserve">
-    <value>A field that is switched on must be filled in on the entity form. Name, ICO and address are always required. Changes are saved right away.</value>
+    <value>A field that is switched on must be filled in on the contact form. Name, ICO and address are always required. Changes are saved right away.</value>
   </data>
   <data name="ClientsSection" xml:space="preserve">
-    <value>Clients</value>
+    <value>Customers</value>
   </data>
   <data name="OwnEntitiesSection" xml:space="preserve">
-    <value>Your entities</value>
+    <value>My businesses</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>Email address</value>
