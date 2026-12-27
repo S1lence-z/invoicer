@@ -1,5 +1,4 @@
-﻿using Backend.Utils.InvoicePdfGenerator;
-using Domain.Models;
+﻿using Domain.Models;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 
@@ -19,11 +18,11 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 			container.Column(col =>
 			{
 				if (!string.IsNullOrWhiteSpace(bankAccModel.BankName))
-					col.Item().Text(GetLocalizedText("Bank: ", "Banka: ", languageTag) + bankAccModel.BankName);
+					col.Item().Text(GetText("BankNameLabel", languageTag) + " " + bankAccModel.BankName);
 				if (!string.IsNullOrWhiteSpace(bankAccModel.AccountNumber))
-					col.Item().Text(GetLocalizedText("Account/Bank Code: ", "Číslo účtu/Kód banky: ", languageTag) + $"{bankAccModel.AccountNumber}/{bankAccModel.BankCode}");
+					col.Item().Text(GetText("AccountNumberLabel", languageTag) + $" {bankAccModel.AccountNumber}/{bankAccModel.BankCode}");
 				if (!string.IsNullOrWhiteSpace(bankAccModel.IBAN))
-					col.Item().Text($"IBAN: {bankAccModel.IBAN}");
+					col.Item().Text(GetText("IbanLabel", languageTag) + $" {bankAccModel.IBAN}");
 			});
 		}
 	}

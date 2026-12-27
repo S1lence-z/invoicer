@@ -1,5 +1,4 @@
-﻿using Backend.Utils.InvoicePdfGenerator;
-using Domain.Models;
+﻿using Domain.Models;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 using Shared.Enums;
@@ -24,12 +23,12 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 				});
 				table.Header(header =>
 				{
-					header.Cell().Text(GetLocalizedText("Description", "Popis", languageTag)).Bold();
-					header.Cell().Text(GetLocalizedText("Qty", "Množství", languageTag)).Bold();
-					header.Cell().Text(GetLocalizedText("Unit", "MJ", languageTag)).Bold();
-					header.Cell().Text(GetLocalizedText("Unit Price", "Cena MJ", languageTag)).Bold();
-					header.Cell().Text(GetLocalizedText("Total", "Celkem", languageTag)).Bold();
-					header.Cell().Text(GetLocalizedText("VAT Rate", "Sazba DPH", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderDescription", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderQuantity", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderUnit", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderUnitPrice", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderTotal", languageTag)).Bold();
+					header.Cell().Text(GetText("TableHeaderVatRate", languageTag)).Bold();
 				});
 				foreach (var item in items)
 				{
@@ -60,9 +59,9 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 
 				table.Header(header =>
 				{
-					header.Cell().Text(GetLocalizedText("Total Price without VAT", "Celková cena bez DPH", languageTag)).Bold().AlignCenter();
-					header.Cell().Text(GetLocalizedText("VAT", "DPH", languageTag)).Bold().AlignCenter();
-					header.Cell().Text(GetLocalizedText("Total Price with VAT", "Celková cena s DPH", languageTag)).Bold().AlignCenter();
+					header.Cell().Text(GetText("TotalWithoutVatHeader", languageTag)).Bold().AlignCenter();
+					header.Cell().Text(GetText("VatHeader", languageTag)).Bold().AlignCenter();
+					header.Cell().Text(GetText("TotalWithVatHeader", languageTag)).Bold().AlignCenter();
 				});
 				// Row with prices
 				table.Cell().Text(invoiceCurrency.FormatAmount(totalPrice)).AlignCenter();
@@ -75,7 +74,7 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 					.Padding(10)
 					.Text(text =>
 					{
-						text.Span(GetLocalizedText("Total Price: ", "Celková cena: ", languageTag)).Bold().FontSize(14);
+						text.Span(GetText("FinalPriceLabel", languageTag) + " ").Bold().FontSize(14);
 						text.Span(invoiceCurrency.FormatAmount(totalPriceWithVat)).FontSize(14);
 					});
 			});

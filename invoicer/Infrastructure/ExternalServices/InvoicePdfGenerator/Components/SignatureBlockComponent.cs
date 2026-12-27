@@ -1,4 +1,3 @@
-using Backend.Utils.InvoicePdfGenerator;
 using QuestPDF.Elements;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
@@ -27,7 +26,7 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 					col.Item().Height(SignatureLineHeight).BorderBottom(1);
 					col.Item().PaddingTop(4).Text(text =>
 					{
-						text.Span(GetLocalizedText("Signed by: ", "Podepsal: ", languageTag)).FontSize(9);
+						text.Span(GetText("SignedByLabel", languageTag) + " ").FontSize(9);
 						text.Span(signedBy).FontSize(9).Bold();
 					});
 				});
