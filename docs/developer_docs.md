@@ -62,6 +62,16 @@ The application aims to provide functionality for creating, managing, and potent
         ```
         For the URL, check the console output.
 
+### How to release
+
+1.  On `dev`, raise `<Version>` in `invoicer/Directory.Build.props`.
+2.  Open a PR from `dev` into `main`. The `version-raised` check fails if that version is already released or lower than the newest release.
+3.  Merge it. The [release workflow](../.github/workflows/release-desktop.yml) builds Windows and Linux, creates the `v<version>` tag and publishes the release.
+
+Merging with an already released version publishes nothing, and the run still passes.
+
+If a run fails, no tag is created. Start **Release Desktop App** again from the Actions tab on the `main` branch. Don't merge workflow changes into `dev` until the release is out: GitHub refuses to create the tag while the workflow files on `main` differ from those on `dev`.
+
 ## 3. Project Architecture Overview
 
 ### Architecture Diagram
