@@ -1,0 +1,30 @@
+name: Version Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version-raised:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Read version
+        id: version
+        run: .github/scripts/release-version.sh
+
+      - name: Require a new version
+        if: steps.version.outputs.released == 'true'
+        run: |
+          echo "::error file=invoicer/Directory.Build.props::Version ${{ steps.version.outputs.version }} is already released. Raise <Version> to publish a release."
+          exit 1
