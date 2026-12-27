@@ -127,7 +127,7 @@
     <value>Automatické generování faktur</value>
   </data>
   <data name="FeatureClients" xml:space="preserve">
-    <value>Snadná správa klientů</value>
+    <value>Snadná správa odběratelů</value>
   </data>
   <data name="FeatureReports" xml:space="preserve">
     <value>Podrobné, komplexní reporty</value>
@@ -142,7 +142,7 @@
     <value>Nová faktura</value>
   </data>
   <data name="NewEntityButton" xml:space="preserve">
-    <value>Nový subjekt</value>
+    <value>Nový kontakt</value>
   </data>
   <data name="FeatureAutomationText" xml:space="preserve">
     <value>Čísla faktur podle vaší číselné řady, bez ručního přepisování.</value>

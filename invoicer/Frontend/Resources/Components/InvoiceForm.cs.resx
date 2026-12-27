@@ -218,7 +218,7 @@
     <value>Jiná</value>
   </data>
   <data name="AddEntityButtonTitle" xml:space="preserve">
-    <value>Přidat nový subjekt</value>
+    <value>Přidat odběratele</value>
   </data>
   <data name="TotalNetLabel" xml:space="preserve">
     <value>Základ daně</value>

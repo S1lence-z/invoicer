@@ -130,9 +130,9 @@
     <value>Delete</value>
   </data>
   <data name="ClientLabel" xml:space="preserve">
-    <value>Client</value>
+    <value>Customer</value>
   </data>
   <data name="MeLabel" xml:space="preserve">
-    <value>Me</value>
+    <value>My business</value>
   </data>
 </root>
