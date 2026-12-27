@@ -122,7 +122,7 @@ The same application can run as a standalone desktop program. The `Desktop` proj
 
 ### Download
 
-Every tagged release on the [Releases](https://github.com/S1lence-z/invoicer-web-app/releases) page ships:
+Every release on the [Releases](https://github.com/S1lence-z/invoicer-web-app/releases) page ships:
 
 *   **`InvoicerSetup-x.y.z.exe`** — the Windows installer. Recommended. It installs for the current user only, so it needs no administrator rights, and it adds Start Menu and (optionally) desktop shortcuts plus an entry in **Apps & features** for clean uninstallation. Because the installer is not code-signed, SmartScreen shows a "Windows protected your PC" notice on first run — choose **More info → Run anyway**.
 *   **`invoicer-win-x64-x.y.z.zip`** — the same app as a portable folder. Unpack and run `Invoicer.exe`.
@@ -143,8 +143,10 @@ To build the Windows installer as well, use the PowerShell script instead — it
 
 ```powershell
 cd invoicer
-.\build-installer.ps1 -Version 1.2.0
+.\build-installer.ps1
 ```
+
+The version comes from `invoicer/Directory.Build.props`; pass `-Version` to override it.
 
 ### Where data is stored
 
