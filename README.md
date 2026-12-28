@@ -17,7 +17,7 @@ Detailed functional and non-functional requirements are available here:
 ## Key Features
 
 *   **Invoice Management:** Create, Read, Update, Delete (CRUD) operations for invoices and their line items.
-*   **Entity Management:** Manage business entities (customers/suppliers).
+*   **Contact Management:** Manage your own businesses (suppliers) and your customers.
 *   **Numbering Schemes:** Configure automatic invoice numbering sequences.
 *   **PDF Generation:** Generate PDF versions of invoices using QuestPDF.
 *   **ARES Integration:** Look up Czech business entity information via the ARES registry.
@@ -100,11 +100,11 @@ Detailed functional and non-functional requirements are available here:
 
 Once the application is running, navigate to the web interface in your browser. You can:
 
-*   Manage Entities (your company details, clients).
+*   Manage Contacts (your own businesses and your customers).
 *   Define Numbering Schemes for automatic invoice numbers.
 *   Create, view, edit, and delete invoices.
 *   Download generated PDF invoices.
-*   Use the ARES lookup feature when adding Czech entities.
+*   Use the ARES lookup feature when adding Czech contacts.
 
 For detailed usage instructions, see the [User Documentation](./docs/user_docs.md).
 
