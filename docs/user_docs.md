@@ -115,7 +115,7 @@ Each invoice has four icons in the **Actions** column. Hover over an icon to see
 A numbering scheme says what your invoice numbers look like. You define schemes on the **Numbering Schemes** page and choose which of your businesses uses which scheme on the **Invoice Numbering** page.
 
 ### Defining Numbering Schemes
-1.  Click **Numbering Schemes** in the left navigation menu. The page that opens is titled "Invoice Numbering".
+1.  Click **Numbering Schemes** in the left navigation menu.
 2.  Each scheme is shown as the numbers it produces, with a label saying whether it is the default.
 
 ![numbering_schemes_page](../assets/numbering_schemes_page.png)
