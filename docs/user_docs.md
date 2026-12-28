@@ -98,7 +98,7 @@ To change an invoice's status, pick a new one in the **Status** column. It is sa
     To remove a line, click the bin icon at its end. An invoice needs at least one item.
 6.  Check the totals at the bottom and click **Create Invoice**.
 
-**Missing customer?** Click the **+** button next to **Customer** to add one without leaving the form. The new customer appears in the list only after you open the invoice form again, so add it before filling in the rest.
+**Missing customer?** Click the **+** button next to **Customer** to add one without leaving the form. The new customer is selected right away, and what you have filled in stays.
 
 ![invoice_form](../assets/invoice_form.png)
 
