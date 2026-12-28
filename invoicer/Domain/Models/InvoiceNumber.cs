@@ -1,5 +1,6 @@
 ﻿using Domain.Interfaces;
 using Domain.Utils;
+using Shared.Enums;
 
 namespace Domain.Models
 {
@@ -39,7 +40,7 @@ namespace Domain.Models
 		public static InvoiceNumber FromString(string potentialInvoiceNumber, NumberingScheme scheme, IInvoiceNumberParser parser)
 		{
 			if (!parser.TryParse(potentialInvoiceNumber, scheme, out ParsedInvoiceNumberComponents components, out string? errorMessage))
-				throw new ArgumentException($"Invalid invoice number string '{potentialInvoiceNumber}' for scheme with id '{scheme.Id}': {errorMessage}");
+				throw new UserErrorException(ErrorCode.InvoiceNumberInvalid, $"Invoice number {potentialInvoiceNumber} does not match the numbering scheme: {errorMessage}", potentialInvoiceNumber);
 			return new InvoiceNumber(potentialInvoiceNumber, scheme, components);
 		}
 	}

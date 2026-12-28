@@ -3,6 +3,8 @@ using Application.Mappers;
 using Application.RepositoryInterfaces;
 using Application.ServiceInterfaces;
 using Domain.Models;
+using Domain.Utils;
+using Shared.Enums;
 
 namespace Backend.Services
 {
@@ -64,7 +66,7 @@ namespace Backend.Services
 			Entity entityToDelete = await entityRepository.GetByIdAsync(id, false);
 			bool hasExistingInvoices = await entityRepository.HasAnyInvoicesAsync(id);
 			if (hasExistingInvoices)
-				throw new InvalidOperationException($"{entityToDelete.Name} cannot be deleted because it has existing invoices.");
+				throw new UserErrorException(ErrorCode.ContactHasInvoices, $"{entityToDelete.Name} cannot be deleted because it is used on an invoice", entityToDelete.Name);
 
 			int addressId = entityToDelete.AddressId;
 			int bankAccountId = entityToDelete.BankAccountId;

@@ -65,7 +65,7 @@ namespace Backend.Controllers
 			}
 			catch (ArgumentException e)
 			{
-				return BadRequest(ApiErrorResponse.Create(e.Message, e.Message, 400));
+				return BadRequest(ApiErrorResponse.Create(e, 400));
 			}
 			catch (KeyNotFoundException e)
 			{
@@ -96,7 +96,7 @@ namespace Backend.Controllers
 			}
 			catch (ArgumentException e)
 			{
-				return BadRequest(ApiErrorResponse.Create(e.Message, e.Message, 400));
+				return BadRequest(ApiErrorResponse.Create(e, 400));
 			}
 			catch (KeyNotFoundException e)
 			{
@@ -125,7 +125,7 @@ namespace Backend.Controllers
 			}
 			catch (ArgumentException e)
 			{
-				return NotFound(ApiErrorResponse.Create(e.Message, e.Message, 404));
+				return NotFound(ApiErrorResponse.Create(e, 404));
 			}
 			catch (Exception e)
 			{

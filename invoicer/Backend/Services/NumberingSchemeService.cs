@@ -1,4 +1,6 @@
 ﻿using Domain.Models;
+using Domain.Utils;
+using Shared.Enums;
 using Application.Mappers;
 using Application.DTOs;
 using Application.ServiceInterfaces;
@@ -55,7 +57,7 @@ namespace Backend.Services
 			existingScheme.IsDefault = udpatedSchemeDto.IsDefault;
 
 			if (wasDefault && !existingScheme.IsDefault)
-				throw new InvalidOperationException("Cannot unset the default numbering scheme. You can only set a different scheme as default.");
+				throw new UserErrorException(ErrorCode.DefaultSchemeRequired, "The default numbering scheme cannot be unset. Set another scheme as default instead.");
 
 			if (existingScheme.IsDefault)
 				await numberingSchemeRepository.SetDefaultSchemeAsync(existingScheme);
@@ -71,14 +73,14 @@ namespace Backend.Services
 		{
 			NumberingScheme schemeToDelete = await numberingSchemeRepository.GetByIdAsync(id, false);
 			if (schemeToDelete.IsDefault)
-				throw new InvalidOperationException("Cannot delete the default numbering scheme");
+				throw new UserErrorException(ErrorCode.DefaultSchemeNotDeletable, "The default numbering scheme cannot be deleted");
 
 			bool isInUseByEntity = await numberingSchemeRepository.IsInUseByEntity(schemeToDelete);
 			if (isInUseByEntity)
-				throw new ArgumentException("Cannot delete the scheme as it is being used by an entity");
+				throw new UserErrorException(ErrorCode.SchemeUsedByContact, "The numbering scheme cannot be deleted because it is used by a contact");
 			bool isInUseByInvoice = schemeToDelete.InvoicesGeneratedWithScheme.Count != 0;
 			if (isInUseByInvoice)
-				throw new ArgumentException("Cannot delete the scheme as it is by some generate invoices");
+				throw new UserErrorException(ErrorCode.SchemeUsedByInvoice, "The numbering scheme cannot be deleted because it is used by an invoice");
 
 			bool status = await numberingSchemeRepository.DeleteAsync(id);
 			await numberingSchemeRepository.SaveChangesAsync();

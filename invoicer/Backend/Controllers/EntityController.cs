@@ -1,4 +1,5 @@
-﻿using Application.DTOs;
+﻿using Domain.Utils;
+using Application.DTOs;
 using Application.ServiceInterfaces;
 using Microsoft.AspNetCore.Mvc;
 using Application.DTOs.Api;
@@ -22,7 +23,7 @@ namespace Backend.Controllers
 			}
 			catch (KeyNotFoundException e)
 			{
-				return NotFound(ApiErrorResponse.Create("Entity not found", e.Message, 404));
+				return NotFound(ApiErrorResponse.Create("Contact not found", e.Message, 404));
 			}
 			catch (Exception e)
 			{
@@ -98,13 +99,13 @@ namespace Backend.Controllers
 				bool wasDeleted = await entityService.DeleteAsync(id);
 				if (!wasDeleted)
 				{
-					return NotFound(ApiErrorResponse.Create("Entity not found", $"Entity with ID {id} not found.", 404));
+					return NotFound(ApiErrorResponse.Create("Contact not found", $"Contact with ID {id} not found.", 404));
 				}
 				return Ok($"Entity with ID {id} was deleted.");
 			}
-			catch (InvalidOperationException e)
+			catch (UserErrorException e)
 			{
-				return BadRequest(ApiErrorResponse.Create(e.Message, e.Message, 400));
+				return BadRequest(ApiErrorResponse.Create(e, 400));
 			}
 			catch (Exception e)
 			{
