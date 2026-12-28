@@ -106,7 +106,7 @@
                         </select>
                         @if (InvoiceInstance is null)
                         {
-                            <button type="button" class="btn btn-outline-secondary iv-btn-square" title="@L["AddEntityButtonTitle"]" @onclick="AddNewEntity">
+                            <button type="button" class="btn btn-outline-secondary iv-btn-square" title="@L["AddEntityButtonTitle"]" @onclick="() => AddNewEntityCallback.InvokeAsync()">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
                                     <path d="M12 5v14" />
                                     <path d="M5 12h14" />
@@ -426,9 +426,14 @@
         customVatItems.Remove(item);
     }
 
-    private async Task AddNewEntity()
+    /// <summary>
+    /// Offers a contact added while the form is open, and selects it if it is a customer. The rest of the form is kept.
+    /// </summary>
+    public async Task AddContactAsync(EntityDto contact)
     {
-        await AddNewEntityCallback.InvokeAsync();
         await LoadEntities();
+        if (AllBuyers.Any(buyer => buyer.Id == contact.Id))
+            InvoiceFormModel.BuyerId = contact.Id;
+        StateHasChanged();
     }
 }

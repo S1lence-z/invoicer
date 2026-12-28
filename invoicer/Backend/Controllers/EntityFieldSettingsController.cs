@@ -36,7 +36,7 @@ namespace Backend.Controllers
 			}
 			catch (KeyNotFoundException e)
 			{
-				return NotFound(ApiErrorResponse.Create("Entity field settings not found", e.Message, 404));
+				return NotFound(ApiErrorResponse.Create("Contact field settings not found", e.Message, 404));
 			}
 			catch (Exception e)
 			{

@@ -14,7 +14,7 @@ namespace Infrastructure.Repositories
 
 		public async Task<EntityFieldSettings> GetByIdAsync(int id)
 		{
-			return await context.EntityFieldSettings.FirstOrDefaultAsync(s => s.Id == id) ?? throw new KeyNotFoundException($"Entity field settings with id {id} not found");
+			return await context.EntityFieldSettings.FirstOrDefaultAsync(s => s.Id == id) ?? throw new KeyNotFoundException($"Contact field settings with id {id} not found");
 		}
 
 		public async Task SaveChangesAsync()

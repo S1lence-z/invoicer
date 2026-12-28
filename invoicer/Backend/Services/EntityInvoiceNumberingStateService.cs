@@ -1,5 +1,6 @@
 ﻿using Domain.Interfaces;
 using Domain.Models;
+using Domain.Utils;
 using Shared.Enums;
 using Application.RepositoryInterfaces;
 using Application.ServiceInterfaces;
@@ -95,7 +96,7 @@ namespace Backend.Services
 
 				// Check if the new sequence number does not already exist by looking at existing invoices for the current seller
 				if (!await invoiceRepository.IsInvoiceNumberUniqueForSellerAsync(updatedInvoice.InvoiceNumber, updatedInvoice.SellerId))
-					throw new ArgumentException($"Invoice number {updatedInvoice.InvoiceNumber} already exists for this entity");
+					throw new UserErrorException(ErrorCode.InvoiceNumberTaken, $"Invoice number {updatedInvoice.InvoiceNumber} is already used by this supplier", updatedInvoice.InvoiceNumber);
 
 				// Set the biggest sequence number as the last one for the state
 				newSequenceNumber = await GetLastSequenceNumber(updatedInvoice, newSequenceNumber);

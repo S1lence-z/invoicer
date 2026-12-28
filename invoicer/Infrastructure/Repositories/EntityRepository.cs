@@ -36,12 +36,12 @@ namespace Infrastructure.Repositories
 					.Include(e => e.BankAccount)
 					.Include(e => e.Address)
 					.AsNoTracking()
-					.FirstOrDefaultAsync(e => e.Id == id) ?? throw new KeyNotFoundException($"Entity with id {id} not found.");
+					.FirstOrDefaultAsync(e => e.Id == id) ?? throw new KeyNotFoundException($"Contact with id {id} not found.");
 			else
 				return await context.Entity
 					.Include(e => e.BankAccount)
 					.Include(e => e.Address)
-					.FirstOrDefaultAsync(e => e.Id == id) ?? throw new KeyNotFoundException($"Entity with id {id} not found.");
+					.FirstOrDefaultAsync(e => e.Id == id) ?? throw new KeyNotFoundException($"Contact with id {id} not found.");
 		}
 
 		public async Task<bool> HasAnyInvoicesAsync(int entityId)

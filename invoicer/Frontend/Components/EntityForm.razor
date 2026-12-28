@@ -155,7 +155,7 @@
 
 @code {
     // Parameters
-    [Parameter] public EventCallback OnSubmitCallback { get; set; }
+    [Parameter] public EventCallback<EntityDto> OnSubmitCallback { get; set; }
     [Parameter] public EntityDto? EntityInstance { get; set; } = null;
     [Parameter, EditorRequired] public bool isActive { get; set; }
     [Parameter] public EventCallback CancelCallback { get; set; }
@@ -280,11 +280,10 @@
         loadingService.StartLoading();
         try 
         {
-            if (EntityInstance is null)
-                await SubmitNewEntity();
-            else
-                await SubmitEditEntity();
-            await OnSubmitCallback.InvokeAsync();
+            EntityDto savedEntity = EntityInstance is null
+                ? await SubmitNewEntity()
+                : await SubmitEditEntity(EntityInstance);
+            await OnSubmitCallback.InvokeAsync(savedEntity);
             ResetForm();
         }
         catch (Exception e)
@@ -297,7 +296,7 @@
         }
     }
 
-    private async Task SubmitNewEntity() 
+    private async Task<EntityDto> SubmitNewEntity() 
     {
         // Create the dto
         EntityDto newEntity = entityFormModel.ToDto();
@@ -313,25 +312,20 @@
                 AddressId = newAddressResponse.Id,
                 BankAccountId = newBankAccountResponse.Id,
             };
-        EntityDto newEntityResponse = await entityService.CreateAsync(newEntity);
+        return await entityService.CreateAsync(newEntity);
     }
 
-    private async Task SubmitEditEntity() 
+    private async Task<EntityDto> SubmitEditEntity(EntityDto existingEntity)
     {
-        if (EntityInstance is null)
-        {
-            aresApiErrorMessage = "Entity instance is null";
-            return;
-        }
         // Get ids
-        int addressId = EntityInstance.AddressId;
-        int bankAccountId = EntityInstance.BankAccountId;
+        int addressId = existingEntity.AddressId;
+        int bankAccountId = existingEntity.BankAccountId;
         EntityDto updatedEntityDto = entityFormModel.ToDto();
         AddressDto updatedAddressDto = entityFormModel.GetAddressDto();
         BankAccountDto bankAccountDto = entityFormModel.GetBankAccountDto();
         // Update the models
         AddressDto editedAddressResponse = await addressService.UpdateAsync(addressId, updatedAddressDto);
         BankAccountDto? editedBankAccountResponse = await bankAccountService.UpdateAsync(bankAccountId, bankAccountDto);
-        EntityDto editedEntityResponse = await entityService.UpdateAsync(updatedEntityDto.Id, updatedEntityDto);
+        return await entityService.UpdateAsync(updatedEntityDto.Id, updatedEntityDto);
     }
 }
