@@ -42,7 +42,7 @@
         }
         else
         {
-            <InvoiceForm OnSubmitCallback="OnInvoiceFormSubmit" AddNewEntityCallback="ShowAddEntityModal" CancelCallback="NavigateBack" IsActive="!IsEditingMode" />
+            <InvoiceForm OnSubmitCallback="OnInvoiceFormSubmit" AddNewEntityCallback="ShowAddEntityModal" CancelCallback="NavigateBack" IsActive="!IsEditingMode" @ref="newInvoiceForm" />
         }
     }
 </div>
@@ -50,7 +50,7 @@
 <Modal Title="@L["AddModalTitle"]" IsVisible="IsAddingNewEntity" OnClose="ShowAddEntityModal">
     @if (IsAddingNewEntity)
     {
-        <EntityForm OnSubmitCallback="ShowAddEntityModal" isActive="IsAddingNewEntity" />
+        <EntityForm OnSubmitCallback="OnEntityAdded" isActive="IsAddingNewEntity" />
     }
 </Modal>
 
@@ -64,6 +64,7 @@
     private string ReturnUrl { get; set; } = "invoices";
     private bool IsEditingMode => InvoiceId.HasValue;
     private bool IsAddingNewEntity = false;
+    private InvoiceForm? newInvoiceForm;
 
     protected override void OnInitialized()
     {
@@ -105,6 +106,13 @@
     private void NavigateBack()
     {
         navigationManager.NavigateTo(ReturnUrl);
+    }
+
+    private async Task OnEntityAdded(EntityDto newEntity)
+    {
+        IsAddingNewEntity = false;
+        if (newInvoiceForm is not null)
+            await newInvoiceForm.AddContactAsync(newEntity);
     }
 
     private void ShowAddEntityModal()
