@@ -21,7 +21,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to get entity field settings: {response.ReasonPhrase}");
+					throw new Exception($"Failed to get contact field settings: {response.ReasonPhrase}");
 			}
 		}
 
@@ -36,7 +36,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to update entity field settings with id {id}: {response.ReasonPhrase}");
+					throw new Exception($"Failed to update contact field settings with id {id}: {response.ReasonPhrase}");
 			}
 		}
 	}
