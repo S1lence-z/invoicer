@@ -1,6 +1,7 @@
 ﻿@using Frontend.Utils
 @using Microsoft.Extensions.Localization
 @using Application.DTOs
+@using Application.Extensions
 @using Shared.Enums
 @using Shared.Extensions
 @using Frontend.Extensions
@@ -55,12 +56,16 @@
             {
                 <span>@L["IcoLabel"] @Invoice.Seller!.Ico</span>
             }
+            @if (!string.IsNullOrWhiteSpace(Invoice.Seller?.Dic))
+            {
+                <span>@L["DicLabel"] @Invoice.Seller!.Dic</span>
+            }
             <span>@FormatAddress(Invoice.Seller)</span>
             @if (!string.IsNullOrWhiteSpace(Invoice.Seller?.Email))
             {
                 <span>@Invoice.Seller!.Email</span>
             }
-            @if (Invoice.Seller?.BankAccount is { } sellerBank)
+            @if (Invoice.Seller?.BankAccount is { } sellerBank && !sellerBank.IsEmpty())
             {
                 <span>@sellerBank.BankName · @sellerBank.AccountNumber/@sellerBank.BankCode</span>
             }
@@ -71,6 +76,10 @@
             @if (!string.IsNullOrWhiteSpace(Invoice.Buyer?.Ico))
             {
                 <span>@L["IcoLabel"] @Invoice.Buyer!.Ico</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Invoice.Buyer?.Dic))
+            {
+                <span>@L["DicLabel"] @Invoice.Buyer!.Dic</span>
             }
             <span>@FormatAddress(Invoice.Buyer)</span>
             @if (!string.IsNullOrWhiteSpace(Invoice.Buyer?.Email))

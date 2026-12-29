@@ -196,13 +196,13 @@
     <value>IBAN</value>
   </data>
   <data name="CreateButton" xml:space="preserve">
-    <value>Vytvořit subjekt</value>
+    <value>Vytvořit kontakt</value>
   </data>
   <data name="SaveButton" xml:space="preserve">
     <value>Uložit změny</value>
   </data>
   <data name="IsThisClient" xml:space="preserve">
-    <value>Je to váš zákazník?</value>
+    <value>Je to váš odběratel?</value>
   </data>
   <data name="RegistrationTextPlaceholder" xml:space="preserve">
     <value>např. Fyzická osoba zapsaná v živnostenském rejstříku</value>
@@ -224,5 +224,14 @@
   </data>
   <data name="RegistrationTextHint" xml:space="preserve">
     <value>Tiskne se pod položkami faktury.</value>
+  </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>DIČ</value>
+  </data>
+  <data name="DicPlaceholder" xml:space="preserve">
+    <value>Zadejte DIČ</value>
+  </data>
+  <data name="OptionalMark" xml:space="preserve">
+    <value>(nepovinné)</value>
   </data>
 </root>

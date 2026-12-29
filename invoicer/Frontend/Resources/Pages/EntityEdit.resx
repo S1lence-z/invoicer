@@ -118,18 +118,18 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AddNewEntityTitle" xml:space="preserve">
-    <value>Add Entity</value>
+    <value>Add contact</value>
   </data>
   <data name="BackButton" xml:space="preserve">
     <value>Back</value>
   </data>
   <data name="EditEntityTitle" xml:space="preserve">
-    <value>Edit Entity</value>
+    <value>Edit contact</value>
   </data>
   <data name="LoadEntityFailedError" xml:space="preserve">
-    <value>The requested entity does not exist</value>
+    <value>The requested contact does not exist</value>
   </data>
   <data name="EntitiesCrumb" xml:space="preserve">
-    <value>Entities</value>
+    <value>Contacts</value>
   </data>
 </root>

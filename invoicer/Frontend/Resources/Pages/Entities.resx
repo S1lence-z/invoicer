@@ -118,33 +118,33 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="PageTitle" xml:space="preserve">
-    <value>Economic Entites</value>
+    <value>Contacts</value>
   </data>
   <data name="AddNewEntityButton" xml:space="preserve">
-    <value>Add New Entity</value>
+    <value>Add contact</value>
   </data>
   <data name="LoadingMessage" xml:space="preserve">
     <value>Loading...</value>
   </data>
   <data name="NoEntitiesFoundMessage" xml:space="preserve">
-    <value>No entities found</value>
+    <value>No contacts found</value>
   </data>
   <data name="SelectEntityPrompt" xml:space="preserve">
-    <value>Select an entity...</value>
+    <value>Select a contact...</value>
   </data>
   <data name="AddModalTitle" xml:space="preserve">
-    <value>Add New Entity</value>
+    <value>Add contact</value>
   </data>
   <data name="EditModalTitle" xml:space="preserve">
-    <value>Edit Entity</value>
+    <value>Edit contact</value>
   </data>
   <data name="FilterAllButton" xml:space="preserve">
     <value>All</value>
   </data>
   <data name="FilterMyCompaniesButton" xml:space="preserve">
-    <value>My Entities</value>
+    <value>My businesses</value>
   </data>
   <data name="FilterClientsButton" xml:space="preserve">
-    <value>Clients</value>
+    <value>Customers</value>
   </data>
 </root>

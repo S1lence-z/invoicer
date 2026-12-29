@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Entities" xml:space="preserve">
-    <value>Subjekty</value>
+    <value>Kontakty</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Domů</value>
@@ -134,5 +134,8 @@
   </data>
   <data name="ToggleMenu" xml:space="preserve">
     <value>Zobrazit menu</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Nastavení</value>
   </data>
 </root>

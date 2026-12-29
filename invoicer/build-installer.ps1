@@ -6,18 +6,25 @@
     Produces artifacts\InvoicerSetup-<Version>.exe - a per-user installer that needs
     no administrator rights. Inno Setup 6 must be installed:
         winget install -e --id JRSoftware.InnoSetup
+.PARAMETER Version
+    Defaults to <Version> in Directory.Build.props.
 .EXAMPLE
-    .\build-installer.ps1 -Version 1.2.0
+    .\build-installer.ps1
 #>
 [CmdletBinding()]
 param(
-    [string] $Version = '0.0.0-dev',
+    [string] $Version,
     [ValidateSet('win-x64')]
     [string] $Rid = 'win-x64'
 )
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+
+if (-not $Version) {
+    $Version = dotnet msbuild Directory.Build.props -getProperty:Version
+    if ($LASTEXITCODE -ne 0 -or -not $Version) { throw 'Could not read the version from Directory.Build.props' }
+}
 
 $publishDir = Join-Path $PSScriptRoot 'publish-desktop'
 if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }

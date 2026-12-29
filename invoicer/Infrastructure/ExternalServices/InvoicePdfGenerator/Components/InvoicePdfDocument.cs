@@ -4,7 +4,6 @@ using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using Shared.Extensions;
 using Shared.Enums;
-using Backend.Utils.InvoicePdfGenerator;
 
 namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 {
@@ -28,7 +27,7 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 
 		private void ComposeHeader(IContainer container)
 		{
-			string headerText = GetLocalizedText("Invoice", "Faktura", languageTag);
+			string headerText = GetText("Title", languageTag);
 			container.Row(row =>
 			{
 				row.RelativeItem().Text(headerText).AlignCenter().FontSize(20).Bold().FontColor(Colors.Black);
@@ -48,19 +47,19 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 						col.Spacing(5);
 						col.Item().Text(text =>
 						{
-							text.Span(GetLocalizedText("Issue Date: ", "Datum vystavení: ", languageTag));
+							text.Span(GetText("IssueDateLabel", languageTag) + " ");
 							text.Span(invoiceModel.IssueDate.FormatByCurrencyLocale(invoiceCurrency)).Bold();
 						});
 
 						col.Item().Text(text =>
 						{
-							text.Span(GetLocalizedText("Due Date: ", "Datum splatnosti: ", languageTag));
+							text.Span(GetText("DueDateLabel", languageTag) + " ");
 							text.Span(invoiceModel.DueDate.FormatByCurrencyLocale(invoiceCurrency)).Bold();
 						});
 
 						col.Item().Text(text =>
 						{
-							text.Span(GetLocalizedText("Date of Taxable Supply: ", "Datum zdanitelného plnění: ", languageTag));
+							text.Span(GetText("VatDateLabel", languageTag) + " ");
 							text.Span(invoiceModel.VatDate.FormatByCurrencyLocale(invoiceCurrency)).Bold();
 						});
 					});
@@ -70,13 +69,13 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 						col.Spacing(5);
 						col.Item().Text(text =>
 						{
-							text.Span(GetLocalizedText("Invoice Number: ", "Číslo faktury: ", languageTag));
+							text.Span(GetText("InvoiceNumberLabel", languageTag) + " ");
 							text.Span(invoiceModel.InvoiceNumber).Bold();
 						});
 
 						col.Item().Text(text =>
 						{
-							text.Span(GetLocalizedText("Variable Symbol: ", "Variabilní symbol: ", languageTag));
+							text.Span(GetText("VariableSymbolLabel", languageTag) + " ");
 							text.Span(invoiceModel.InvoiceNumber).Bold();
 						});
 
@@ -84,8 +83,8 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 						{
 							col.Item().Text(text =>
 							{
-								text.Span(GetLocalizedText("Payment Method: ", "Způsob platby: ", languageTag));
-								text.Span(paymentMethod.ToString().SeperateCamelCase()).Bold();
+								text.Span(GetText("PaymentMethodLabel", languageTag) + " ");
+								text.Span(GetEnumText(paymentMethod, languageTag)).Bold();
 							});
 						}
 
@@ -93,8 +92,8 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 						{
 							col.Item().Text(text =>
 							{
-								text.Span(GetLocalizedText("Delivery Method: ", "Způsob doručení: ", languageTag));
-								text.Span(deliveryMethod.ToString().SeperateCamelCase()).Bold();
+								text.Span(GetText("DeliveryMethodLabel", languageTag) + " ");
+								text.Span(GetEnumText(deliveryMethod, languageTag)).Bold();
 							});
 						}
 					});
@@ -106,14 +105,14 @@ namespace Infrastructure.ExternalServices.InvoicePdfGenerator.Components
 					row.RelativeItem().Column(innerCol =>
 					{
 						innerCol.Spacing(5);
-						innerCol.Item().Text(GetLocalizedText("Seller", "Prodávající", languageTag)).FontSize(14);
+						innerCol.Item().Text(GetText("SellerSectionTitle", languageTag)).FontSize(14);
 						innerCol.Item().Component(new EntityComponent(invoiceModel.Seller!, languageTag));
 					});
 
 					row.RelativeItem().Column(innerCol =>
 					{
 						innerCol.Spacing(5);
-						innerCol.Item().Text(GetLocalizedText("Buyer", "Kupující", languageTag)).FontSize(14);
+						innerCol.Item().Text(GetText("BuyerSectionTitle", languageTag)).FontSize(14);
 						innerCol.Item().Component(new EntityComponent(invoiceModel.Buyer!, languageTag));
 					});
 				});

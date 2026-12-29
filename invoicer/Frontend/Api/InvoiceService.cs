@@ -103,7 +103,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to retrieve new Invoice information for entity with id {entityId}: {response.ReasonPhrase}");
+					throw new Exception($"Failed to retrieve new Invoice information for supplier with id {entityId}: {response.ReasonPhrase}");
 			}
 		}
 

@@ -143,9 +143,12 @@
     <value>Kontakt</value>
   </data>
   <data name="MineCaption" xml:space="preserve">
-    <value>Váš subjekt</value>
+    <value>Moje firma</value>
   </data>
   <data name="ClientCaption" xml:space="preserve">
-    <value>Zákazník</value>
+    <value>Odběratel</value>
+  </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>DIČ</value>
   </data>
 </root>

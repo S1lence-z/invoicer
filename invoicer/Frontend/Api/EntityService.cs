@@ -21,7 +21,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to create Entity: {response.ReasonPhrase}");
+					throw new Exception($"Failed to create contact: {response.ReasonPhrase}");
 			}
 		}
 
@@ -36,7 +36,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to delete Entity with id {id}: {response.ReasonPhrase}");
+					throw new Exception($"Failed to delete contact with id {id}: {response.ReasonPhrase}");
 			}
 		}
 
@@ -51,7 +51,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to retrieve Entities: {response.ReasonPhrase}");
+					throw new Exception($"Failed to retrieve contacts: {response.ReasonPhrase}");
 			}
 		}
 
@@ -66,7 +66,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to retrieve Entity with id {id}: {response.ReasonPhrase}");
+					throw new Exception($"Failed to retrieve contact with id {id}: {response.ReasonPhrase}");
 			}
 		}
 
@@ -81,7 +81,7 @@ namespace Frontend.Api
 				if (errorResponse is not null)
 					throw new ApiException(errorResponse);
 				else
-					throw new Exception($"Failed to update Entity with id {id}: {response.ReasonPhrase}");
+					throw new Exception($"Failed to update contact with id {id}: {response.ReasonPhrase}");
 			}
 		}
 	}

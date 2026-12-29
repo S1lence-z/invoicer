@@ -116,10 +116,10 @@
     <value>Delivery Method:</value>
   </data>
   <data name="SellerSectionTitle" xml:space="preserve">
-    <value>Seller</value>
+    <value>Supplier</value>
   </data>
   <data name="BuyerSectionTitle" xml:space="preserve">
-    <value>Buyer</value>
+    <value>Customer</value>
   </data>
   <data name="TableHeaderDescription" xml:space="preserve">
     <value>Description</value>
@@ -156,5 +156,8 @@
   </data>
   <data name="VatDateLabel" xml:space="preserve">
     <value>Date of Taxable Supply:</value>
+  </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>VAT ID:</value>
   </data>
 </root>

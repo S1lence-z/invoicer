@@ -669,6 +669,9 @@ textarea.form-control { height: auto; padding: 11px 12px; line-height: 1.5; }
 		grid-template-columns: minmax(0, 1fr) 80px 80px 120px 140px 110px 36px;
 		gap: 10px;
 	}
+
+	/* The VAT column is too narrow here for equal buttons to fit "Other". */
+	.iv-segment { flex-basis: auto; }
 }
 
 @media (max-width: 900px) {
@@ -704,7 +707,14 @@ textarea.form-control { height: auto; padding: 11px 12px; line-height: 1.5; }
 }
 
 .iv-filter-group {
+	flex-shrink: 0;
 	height: var(--iv-control);
+}
+
+.iv-filter-group .iv-segment {
+	flex: 1 0 auto;
+	padding: 0 14px;
+	white-space: nowrap;
 }
 
 .iv-split {

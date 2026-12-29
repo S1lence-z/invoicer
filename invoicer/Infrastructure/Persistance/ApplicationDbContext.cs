@@ -18,6 +18,7 @@ namespace Infrastructure.Persistance
 		public DbSet<InvoiceItem> InvoiceItem { get; set; }
 		public DbSet<NumberingScheme> NumberingScheme { get; set; }
 		public DbSet<EntityInvoiceNumberingSchemeState> EntityInvoiceNumberingSchemeState { get; set; }
+		public DbSet<EntityFieldSettings> EntityFieldSettings { get; set; }
 
         private static readonly ValueConverter<DateTime, DateTime> dateTimeConverter = new ValueConverter<DateTime, DateTime>(
 			v => v.Kind == DateTimeKind.Unspecified 
@@ -63,6 +64,7 @@ namespace Infrastructure.Persistance
 			SetUpInvoiceItem(modelBuilder);
 			SetUpNumberingScheme(modelBuilder);
 			SetupEntityInvoiceNumberingSchemeState(modelBuilder);
+			SetUpEntityFieldSettings(modelBuilder);
 
 			modelBuilder.Entity<NumberingScheme>().HasData(
 				Domain.Models.NumberingScheme.CreateDefault()
@@ -99,6 +101,7 @@ namespace Infrastructure.Persistance
 			{
 				entity.HasKey(e => e.Id);
 				entity.Property(e => e.Ico).IsRequired();
+				entity.Property(e => e.Dic).HasDefaultValue(string.Empty);
 				entity.Property(e => e.Name).IsRequired();
 				entity.Property(e => e.Email).HasDefaultValue(string.Empty);
 				entity.Property(e => e.PhoneNumber).HasDefaultValue(string.Empty);
@@ -140,6 +143,16 @@ namespace Infrastructure.Persistance
 					.WithOne(i => i.Buyer)
 					.HasForeignKey(i => i.BuyerId)
 					.OnDelete(DeleteBehavior.Restrict);
+			});
+		}
+
+		private static void SetUpEntityFieldSettings(ModelBuilder modelBuilder)
+		{
+			modelBuilder.Entity<EntityFieldSettings>(settings =>
+			{
+				settings.HasKey(s => s.Id);
+				settings.HasIndex(s => s.IsClient).IsUnique();
+				settings.HasData(Domain.Models.EntityFieldSettings.CreateDefaults());
 			});
 		}
 

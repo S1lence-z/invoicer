@@ -198,13 +198,13 @@
     <value>IBAN</value>
   </data>
   <data name="CreateButton" xml:space="preserve">
-    <value>Create Entity</value>
+    <value>Create contact</value>
   </data>
   <data name="SaveButton" xml:space="preserve">
     <value>Save Changes</value>
   </data>
   <data name="IsThisClient" xml:space="preserve">
-    <value>Is this your client?</value>
+    <value>Is this your customer?</value>
   </data>
   <data name="RegistrationTextPlaceholder" xml:space="preserve">
     <value>e.g. An entitiy registered in the Trade Register</value>
@@ -226,5 +226,14 @@
   </data>
   <data name="RegistrationTextHint" xml:space="preserve">
     <value>Printed under the invoice items.</value>
+  </data>
+  <data name="DicLabel" xml:space="preserve">
+    <value>VAT ID</value>
+  </data>
+  <data name="DicPlaceholder" xml:space="preserve">
+    <value>Enter VAT ID</value>
+  </data>
+  <data name="OptionalMark" xml:space="preserve">
+    <value>(optional)</value>
   </data>
 </root>

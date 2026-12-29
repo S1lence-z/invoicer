@@ -1,25 +1,44 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Application.DTOs;
+using Application.Extensions;
 using Frontend.Localization;
 using Frontend.Models.Base;
+using Frontend.Validators;
 
 namespace Frontend.Models
 {
 	public class EntityFormModel : FormModelBase<EntityFormModel, EntityDto>
 	{
+		/// <summary>
+		/// Which fields are required, for clients and own entities. Without it every configurable field except DIC is required.
+		/// </summary>
+		public IList<EntityFieldSettingsDto> FieldSettings { get; set; } = [];
+
+		private EntityFieldSettingsDto? ActiveSettings => FieldSettings.FirstOrDefault(settings => settings.IsClient == IsClient);
+
+		public bool IsEmailRequired => ActiveSettings?.EmailRequired ?? true;
+		public bool IsPhoneRequired => ActiveSettings?.PhoneRequired ?? true;
+		public bool IsDicRequired => ActiveSettings?.DicRequired ?? false;
+
+		// A partly filled in account is useless on an invoice, so any value makes the rest required
+		public bool IsBankAccountRequired => (ActiveSettings?.BankAccountRequired ?? true) || !GetBankAccountDto().IsEmpty();
 
 		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.IcoRequired))]
 		[RegularExpression(@"^\d{8}$", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.IcoFormat))]
 		public string Ico { get; set; } = string.Empty;
 
+		[RequiredWhen(nameof(IsDicRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.DicRequired))]
+		[RegularExpression(@"^[A-Z]{2}[A-Z0-9]{2,13}$", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.DicFormat))]
+		public string Dic { get; set; } = string.Empty;
+
 		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.NameRequired))]
 		public string Name { get; set; } = string.Empty;
 
-		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EmailRequired))]
-		[EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EmailFormat))]
+		[RequiredWhen(nameof(IsEmailRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EmailRequired))]
+		[EmailOrEmpty(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EmailFormat))]
 		public string Email { get; set; } = string.Empty;
 
-		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PhoneRequired))]
+		[RequiredWhen(nameof(IsPhoneRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PhoneRequired))]
 		[RegularExpression(@"^\+?(\d{1,3})\)?[-. ]?(\d{1,3})[-. ]?(\d{1,4})$", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PhoneFormat))]
 		public string PhoneNumber { get; set; } = string.Empty;
 
@@ -33,15 +52,15 @@ namespace Frontend.Models
 		// Bank Account
 		public int BankAccountId { get; set; }
 
-		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AccountNumberRequired))]
+		[RequiredWhen(nameof(IsBankAccountRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AccountNumberRequired))]
 		[RegularExpression(@"^\d{1,}$", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AccountNumberFormat))]
 		public string AccountNumber { get; set; } = string.Empty;
 
-		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BankCodeRequired))]
+		[RequiredWhen(nameof(IsBankAccountRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BankCodeRequired))]
 		[RegularExpression(@"^\d{4}$", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BankCodeFormat))]
 		public string BankCode { get; set; } = string.Empty;
 
-		[Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BankNameRequired))]
+		[RequiredWhen(nameof(IsBankAccountRequired), ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BankNameRequired))]
 		public string BankName { get; set; } = string.Empty;
 
 		public string IBAN { get; set; } = string.Empty;
@@ -66,6 +85,7 @@ namespace Frontend.Models
 			ArgumentNullException.ThrowIfNull(dto);
 			Id = dto.Id;
 			Ico = dto.Ico;
+			Dic = dto.Dic;
 			Name = dto.Name;
 			Email = dto.Email;
 			PhoneNumber = dto.PhoneNumber;
@@ -93,6 +113,7 @@ namespace Frontend.Models
 		protected override void ResetProperties()
 		{
 			Ico = string.Empty;
+			Dic = string.Empty;
 			Name = string.Empty;
 			Email = string.Empty;
 			PhoneNumber = string.Empty;
@@ -116,6 +137,7 @@ namespace Frontend.Models
 			{
 				Id = Id,
 				Ico = Ico,
+				Dic = Dic,
 				Name = Name,
 				Email = Email,
 				PhoneNumber = PhoneNumber,

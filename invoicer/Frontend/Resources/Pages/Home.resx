@@ -127,7 +127,7 @@
     <value>Automated invoice generation</value>
   </data>
   <data name="FeatureClients" xml:space="preserve">
-    <value>Effortless client management</value>
+    <value>Effortless customer management</value>
   </data>
   <data name="FeatureReports" xml:space="preserve">
     <value>Detailed, comprehensive reports</value>
@@ -142,13 +142,13 @@
     <value>New Invoice</value>
   </data>
   <data name="NewEntityButton" xml:space="preserve">
-    <value>New Entity</value>
+    <value>New contact</value>
   </data>
   <data name="FeatureAutomationText" xml:space="preserve">
     <value>Invoice numbers come from your numbering scheme, with nothing to retype.</value>
   </data>
   <data name="FeatureClientsText" xml:space="preserve">
-    <value>Buyer details are filled in from the public register by company number.</value>
+    <value>Customer details are filled in from the public register by company number.</value>
   </data>
   <data name="FeatureReportsText" xml:space="preserve">
     <value>A running total of what has been paid and what is still owed.</value>

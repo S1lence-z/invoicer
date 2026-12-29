@@ -17,10 +17,10 @@ namespace Infrastructure.Repositories
 			if (isReadonly)
 				return await context.EntityInvoiceNumberingSchemeState
 					.AsNoTracking()
-					.FirstOrDefaultAsync(s => s.EntityId == entityId) ?? throw new KeyNotFoundException($"Numbering state for entity with id {entityId} not found");
+					.FirstOrDefaultAsync(s => s.EntityId == entityId) ?? throw new KeyNotFoundException($"Numbering state for contact with id {entityId} not found");
 			else
 				return await context.EntityInvoiceNumberingSchemeState
-					.FirstOrDefaultAsync(s => s.EntityId == entityId) ?? throw new KeyNotFoundException($"Numbering state for entity with id {entityId} not found");
+					.FirstOrDefaultAsync(s => s.EntityId == entityId) ?? throw new KeyNotFoundException($"Numbering state for contact with id {entityId} not found");
 		}
 
 		public void Remove(EntityInvoiceNumberingSchemeState state)

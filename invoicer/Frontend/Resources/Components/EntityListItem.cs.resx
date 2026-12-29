@@ -130,9 +130,9 @@
     <value>Smazat</value>
   </data>
   <data name="ClientLabel" xml:space="preserve">
-    <value>Zákazník</value>
+    <value>Odběratel</value>
   </data>
   <data name="MeLabel" xml:space="preserve">
-    <value>Já</value>
+    <value>Moje firma</value>
   </data>
 </root>
